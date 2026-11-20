@@ -117,10 +117,10 @@ gitPrune() {
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(git)
-eval "$(gh completion -s zsh)"
 
 source $ZSH/oh-my-zsh.sh
 
+eval "$(gh completion -s zsh)"
 # User configuration
 
 # export MANPATH="/usr/local/man:$MANPATH"
@@ -155,4 +155,5 @@ export PATH="/usr/local/opt/openjdk/bin:$PATH"
 # export PATH=$PATH:$ANDROID_HOME/emulator
 # export PATH=$PATH:$ANDROID_HOME/platform-tools
 
-export PATH="/Users/willhitchcock/.local/bin:$PATH"
+export PATH="/Users/wlthck/.local/bin:$PATH"
+source ~/powerlevel10k/powerlevel10k.zsh-theme
