@@ -14,12 +14,16 @@ declare -a FILES_TO_SYMLINK=(
   ".config/kitty/kitty.conf"
   '.p10k.zsh'
   '.gitconfig'
+  '.tmux/claude-agents/state.sh'
+  '.tmux/claude-agents/status.sh'
+  '.tmux/claude-agents/next-blocked.sh'
 )
 
 declare -a DIRECTORIES_TO_CREATE=(
   '.config/nvim/lua/config'
   '.config/nvim/lua/plugins'  # Ensure the plugins directory exists
   '.config/kitty'
+  '.tmux/claude-agents'
 )
 
 # Create necessary directories
@@ -53,5 +57,14 @@ for plugin_file in $DOTFILES_DIR/$PLUGIN_DIR/*.lua; do
   echo "Creating symlink: ~/$PLUGIN_DIR/$filename --> $plugin_file"
   ln -s "$plugin_file" ~/$PLUGIN_DIR/$filename
 done
+
+# Dracula only runs custom status segments from its own scripts dir
+DRACULA_SCRIPTS=~/.tmux/plugins/tmux/scripts
+if [ -d "$DRACULA_SCRIPTS" ]; then
+  echo "Creating symlink: $DRACULA_SCRIPTS/claude-agents.sh --> $DOTFILES_DIR/.tmux/claude-agents/status.sh"
+  ln -sf "$DOTFILES_DIR/.tmux/claude-agents/status.sh" "$DRACULA_SCRIPTS/claude-agents.sh"
+else
+  echo "Dracula tmux plugin not installed yet; rerun after TPM install for the claude status segment"
+fi
 
 echo "Symlink process completed!"
