@@ -7,7 +7,7 @@ fi
 
 path+=~/.npm-global/bin/
 path+=~/Library/Python/3.7/bin/
-export PATH 
+path=(/opt/homebrew/opt/curl/bin $path)
 export LANG=en_US.UTF-8
 # export PYTHON=~/Library/Python/3.7/bin/
 
@@ -117,10 +117,10 @@ gitPrune() {
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(git)
-eval "$(gh completion -s zsh)"
 
 source $ZSH/oh-my-zsh.sh
 
+eval "$(gh completion -s zsh)"
 # User configuration
 
 # export MANPATH="/usr/local/man:$MANPATH"
@@ -154,3 +154,6 @@ export PATH="/usr/local/opt/openjdk/bin:$PATH"
 # export ANDROID_HOME=$HOME/Library/Android/sdk
 # export PATH=$PATH:$ANDROID_HOME/emulator
 # export PATH=$PATH:$ANDROID_HOME/platform-tools
+
+export PATH="/Users/wlthck/.local/bin:$PATH"
+source ~/powerlevel10k/powerlevel10k.zsh-theme
